@@ -51,11 +51,11 @@
   .card .top .k{font:700 11px/1 var(--mono);letter-spacing:.18em;opacity:.85}
   .card .top h3{font-size:21px;font-weight:900;margin-top:7px}
   .card .top .sub{font-size:12.5px;opacity:.92;margin-top:3px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-  .stat{padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .stat{padding:13px 5px;text-align:center;border-right:1px solid var(--line)}
   .stat:last-child{border-right:none}
-  .stat b{font:700 17px/1 var(--mono);display:block} .card.p .stat b{color:var(--phi-dk)} .card.u .stat b{color:var(--usa-dk)}
-  .stat span{font-size:11px;color:var(--mut);display:block;margin-top:5px;line-height:1.35}
+  .stat b{font:700 15px/1.05 var(--mono);display:block} .card.p .stat b{color:var(--phi-dk)} .card.u .stat b{color:var(--usa-dk)}
+  .stat span{font-size:10px;color:var(--mut);display:block;margin-top:5px;line-height:1.35}
   .card .body{display:flex;flex-direction:column;padding:16px 22px 20px}
   .card .body p{font-size:13.5px;color:#3a4654;margin-bottom:11px}
   .youline{font-size:13px;border-radius:10px;padding:11px 13px;margin-top:auto}
@@ -180,11 +180,28 @@
   .reco .play{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
   .reco .play span{font-size:12px;padding:7px 12px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
 
+  /* INTERVIEW REASONS */
+  .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:start}
+  .rcard{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+  .rcard .rh{padding:15px 18px 13px;border-bottom:1px solid var(--line)}
+  .rcard .rnum{font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--mut)}
+  .rcard .rt{font-size:15px;font-weight:800;margin-top:7px;line-height:1.4}
+  .rquote{margin:14px 18px;padding:13px 15px;border-radius:11px;background:#F4F7FB;border-left:3px solid var(--usa);font-size:13px;line-height:1.7;color:#2c3a48}
+  .rquote .ql{font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--usa);display:block;margin-bottom:7px}
+  .rmeta{padding:0 18px 16px;margin-top:auto}
+  .rmeta .fit{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .rmeta .fit span{font-size:11px;padding:4px 10px;border-radius:30px;color:#fff;font-weight:600}
+  .rmeta .fit .p{background:var(--phi)} .rmeta .fit .u{background:var(--usa)}
+  .rmini{font-size:12.5px;line-height:1.55;margin-bottom:7px;padding-left:18px;position:relative;color:#3a4654}
+  .rmini::before{position:absolute;left:0;top:1px;font-weight:800}
+  .rmini.up{color:#1c7a4e} .rmini.up::before{content:"＋";color:var(--pos)}
+  .rmini.dn{color:#a83f3f} .rmini.dn::before{content:"－";color:var(--neg)}
+  .rmini b{color:inherit}
   footer{padding:28px 0 50px;color:var(--mut);font-size:11.5px;text-align:center;line-height:1.7}
   .reveal{opacity:0;transform:translateY(14px)}
   .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
   @media (max-width:780px){
-    .grid2,.paths,.calls,.pc{grid-template-columns:1fr}
+    .grid2,.paths,.calls,.pc,.reasons{grid-template-columns:1fr}
     .cards,.jobs,.traj{display:flex;flex-direction:column;gap:16px}
     .card,.job,.tcard{display:block;grid-row:auto}
     .mrow{grid-template-columns:96px 1fr 1fr} .mrow>div{padding:11px 11px;font-size:12px}
@@ -217,26 +234,28 @@
       <div class="card p">
         <div class="top"><div class="k">PHISON · 8299.TWO · 台灣 IC 設計</div><h3>群聯電子</h3><div class="sub">NAND 控制晶片全球龍頭 · 苗栗竹南 · 約 3,700 人</div></div>
         <div class="stats">
-          <div class="stat"><b>61%</b><span>FY26Q1 毛利率<br>(歷史新高)</span></div>
-          <div class="stat"><b>68.8</b><span>FY26Q1 單季 EPS<br>(元)</span></div>
-          <div class="stat"><b>38%</b><span>AI 生態系模組<br>營收占比</span></div>
+          <div class="stat"><b>5,107億</b><span>市值<br>(台幣)</span></div>
+          <div class="stat"><b>726.6億</b><span>2025 全年<br>營收 (台幣)</span></div>
+          <div class="stat"><b>61%</b><span>毛利率<br>(FY26Q1)</span></div>
+          <div class="stat"><b>68.8</b><span>單季 EPS<br>(FY26Q1·元)</span></div>
         </div>
         <div class="body">
           <p>2000 年成立，靠全球首顆單晶片 USB 隨身碟控制晶片起家，主力是 SSD／記憶卡的 NAND 控制晶片。Fabless 模式（台積電／聯電代工，NAND 向 Micron、Kioxia、SK hynix、三星採購），主要對手是慧榮。</p>
-          <p>正推「Phison 3.0」轉型：把低毛利消費型模組砍到剩個位數，主攻企業級 SSD（Pascari 品牌）與自研 AI 技術 aiDAPTIV+（用便宜 NAND 輔助昂貴 DRAM 跑大模型推論）。執行長潘健成喊出「NAND 告別景氣循環」，並大舉建倉備料因應下半年缺貨。Gen6 控制晶片已 silicon-ready，業界最早。</p>
+          <p>正推「Phison 3.0」轉型：把低毛利消費型模組砍到剩個位數，AI 生態系模組營收占比已衝上 <b>38%</b>，主攻企業級 SSD（Pascari 品牌）與自研 AI 技術 aiDAPTIV+（用便宜 NAND 輔助昂貴 DRAM 跑大模型推論）。執行長潘健成喊出「NAND 告別景氣循環」，並大舉建倉備料因應下半年缺貨。Gen6 控制晶片已 silicon-ready，業界最早。</p>
           <div class="youline">🎯 <b>對你的意義：</b>現在進去等於搭上獲利爆發年，分紅想像空間大；且公司在擴張企業級 SSD／AI 線，內部職缺與輪調機會多。產業循環風險仍在（雖然公司主張結構轉變）。</div>
         </div>
       </div>
       <div class="card u">
         <div class="top"><div class="k">SMART MODULAR · NASDAQ: PENG · 美商</div><h3>Penguin Solutions 集團</h3><div class="sub">前身 SGH，2024 更名 · 板橋遠東園區 · 製造在檳城</div></div>
         <div class="stats">
-          <div class="stat"><b>$13.5億</b><span>集團近 12 月<br>營收 (美元)</span></div>
-          <div class="stat"><b>+63%</b><span>記憶體部門<br>營收年增</span></div>
-          <div class="stat"><b>~30%</b><span>記憶體佔集團<br>營收比重</span></div>
+          <div class="stat"><b>$30億</b><span>市值<br>(美元)</span></div>
+          <div class="stat"><b>$13.5億</b><span>近12月營收<br>(美元·TTM)</span></div>
+          <div class="stat"><b>~30%</b><span>毛利率<br>(non-GAAP)</span></div>
+          <div class="stat"><b>$0.72</b><span>近12月 EPS<br>(美元·TTM)</span></div>
         </div>
         <div class="body">
           <p>1988 年成立的特殊記憶體模組老牌廠，2024 年集團更名 Penguin Solutions，三大事業：Advanced Computing（AI／HPC 平台 OriginAI）、Integrated Memory（即 SMART Modular，這個職缺所在）、Optimized LED。集團市值約 30 億美元。</p>
-          <p>策略主敘事是「AI 工廠基礎設施」，2026 年獲 Dell AI 年度夥伴獎。但要注意：記憶體腿目前的高成長<b>主要來自 DRAM／NAND 漲價</b>而非結構轉型；且集團 2025–26 年已<b>處分巴西記憶體模組業務</b>給 Longsys／Lexar，顯示在精簡部分傳統模組版圖。</p>
+          <p>策略主敘事是「AI 工廠基礎設施」，2026 年獲 Dell AI 年度夥伴獎。但要注意：記憶體腿（約佔集團營收 <b>30%</b>）目前營收<b>年增 63%</b>的高成長<b>主要來自 DRAM／NAND 漲價</b>而非結構轉型；且集團 2025–26 年已<b>處分巴西記憶體模組業務</b>給 Longsys／Lexar，顯示在精簡部分傳統模組版圖。</p>
           <div class="youline">🎯 <b>對你的意義：</b>外商品牌、英文工作、產品／P&amp;L 視野是履歷硬通貨；記憶體腿正吃漲價紅利。但它是集團「成熟腿」而非 AI 成長主軸（那塊在美國端），長期在公司內想往 AI 端爬，從台灣 memory 座位機會有限。</div>
         </div>
       </div>
@@ -469,6 +488,70 @@
         <h3>美商當主攻、群聯當保底</h3>
         <p>若兩邊都在進行：以美商為主攻（先補 TOEIC 785＋AI 工具話術，並接受面上機率較低），群聯為保底（命中率高、分紅誘人）。用群聯的進度甚至 offer，當作跟美商談薪／加速的籌碼。但若他內心其實更愛動手解技術問題、或更看重短期收入確定性，群聯本身就是個好結果，不必硬轉管理線。</p>
         <div class="play"><span>① 立刻重考 TOEIC 衝 785</span><span>② 備好 AI 工具應用實例</span><span>③ 履歷主動凸顯韓文</span><span>④ 二面主動問薪資結構與職等</span><span>⑤ 群聯 offer 當談判籌碼</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">08 ／ 面試難題</div>
+    <h2>「建興待得短，怎麼講？」</h2>
+    <p class="lead">在建興約 10 個月（2025.05–2026.03），面試幾乎一定會被問。下面三種說法各有取捨——挑一個<b>你說得出口、而且是真的</b>的版本，並在整場面試與履歷裡保持一致。</p>
+    <div class="reasons">
+      <div class="rcard">
+        <div class="rh"><div class="rnum">說法 A · 歸因外部</div><div class="rt">角色與當初談的不一樣</div></div>
+        <div class="rquote"><span class="ql">面試這樣說</span>「進建興時是負責 SME 客製專案窗口，後來重心轉到標準品的內部進度統籌，實際工作和當初談的客製規格、客戶端深度有落差，所以在合適機會出現時做了調整。」</div>
+        <div class="rmeta">
+          <div class="fit"><span class="p">群聯</span><span class="u">美商</span></div>
+          <div class="rmini up"><b>自我傷害最低</b>：歸因外部結構，不是能力或態度問題</div>
+          <div class="rmini up">客觀、就事論事，不需要自我貶低</div>
+          <div class="rmini dn">容易被當「藉口」，追問細節要答得具體</div>
+          <div class="rmini dn">講不好會變成<b>抱怨前公司</b>，語氣要克制</div>
+        </div>
+      </div>
+      <div class="rcard">
+        <div class="rh"><div class="rnum">說法 B · 正向前瞻</div><div class="rt">這機會太對，值得提早把握</div></div>
+        <div class="rquote"><span class="ql">面試這樣說</span>「建興補齊了我產品專案管理與跨部門統籌的視野；但我很清楚自己要往（FAE 技術深耕／真正扛產品 P&amp;L）走，貴司這職位高度吻合，這種對得上的機會不常有，值得提早把握。」<br><small>※句尾依群聯（技術深耕）或美商（產品 P&amp;L）替換</small></div>
+        <div class="rmeta">
+          <div class="fit"><span class="p">群聯</span><span class="u">美商</span></div>
+          <div class="rmini up"><b>最正向</b>，展現職涯方向清晰</div>
+          <div class="rmini up">把短任期講成「有意識的選擇」而非逃離</div>
+          <div class="rmini dn">暗示「遇到更好就走」，須強調這是<b>難得且明確</b>的吻合，否則引發忠誠度疑慮</div>
+        </div>
+      </div>
+      <div class="rcard">
+        <div class="rh"><div class="rnum">說法 C · 目標導向</div><div class="rt">該補的視角已補上，成長有限</div></div>
+        <div class="rquote"><span class="ql">面試這樣說</span>「去建興是想把純技術背景補上產品與專案管理的角度；憑既有的儲存底子我相對快上手，但標準品角色多是內部協調，客製深度與發揮空間有限，所以想換到更能發揮的平台。」</div>
+        <div class="rmeta">
+          <div class="fit"><span class="p">群聯</span><span class="u">美商</span></div>
+          <div class="rmini up">展現<b>學習力強、目標導向</b></div>
+          <div class="rmini up">把短講成「效率高、達標就前進」</div>
+          <div class="rmini dn">可能被解讀成<b>太快下定論、沒給職位足夠時間</b></div>
+          <div class="rmini dn">「10 個月就學完」要講得謙虛，否則顯自大</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:20px">
+      <div class="panel">
+        <h4>三種怎麼選？對比分析</h4>
+        <div class="rmini" style="color:#3a4654"><b>自我歸因</b>：A 最低（外部）→ C 中（自己設定的學習目標達成）→ B 偏自我但正向。</div>
+        <div class="rmini" style="color:#3a4654"><b>正向程度</b>：B ＞ C ＞ A。</div>
+        <div class="rmini" style="color:#3a4654"><b>主要風險</b>：A 像藉口；B 忠誠度疑慮；C 顯得沒耐性。</div>
+        <p class="note" style="margin-top:12px"><b>最穩的是 A＋B 混搭</b>：先講「角色和當初談的不同」（事實、不傷己），再轉到「而這職位正好是我要的方向」（正向收尾）——既不抱怨、又前瞻。<br>對象差異：對 <span class="strong">群聯</span> 主打 C／B 的「技術深耕」；對 <span class="strongu">美商</span> 主打 B／A 的「想要真正的產品擁有權與 P&amp;L、而標準品 scope 不足」。</p>
+      </div>
+      <div class="call asset">
+        <h4>✦ 共通守則（不管選哪種）</h4>
+        <ul>
+          <li>簡短 2–3 句，點到為止，不主動展開</li>
+          <li>絕不批評建興、主管或同事</li>
+          <li>結尾一定轉向「未來／這個職位」</li>
+          <li>與履歷及其他回答一致（含 2024.10–2025.05 空窗的說法）</li>
+          <li>語氣平穩、就事論事，不帶情緒</li>
+        </ul>
       </div>
     </div>
   </div>
