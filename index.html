@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林子譯 ｜ 職涯決策深度分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Roboto+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F7F9; --ink:#171F2B; --mut:#697586; --line:#E2E7EE;
+    --navy:#0E1F3A;
+    --phi:#E8743B; --phi-bg:#FCEFE7; --phi-line:#F2C3A6; --phi-dk:#bf5424;
+    --usa:#2E6BB0; --usa-bg:#E9F0F8; --usa-line:#AFC9E6; --usa-dk:#22568f;
+    --pos:#2E9E6B; --neg:#C75555; --warn:#C98A00; --warn-bg:#FBF3DE;
+    --sans:'Noto Sans TC',system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;
+    --mono:'Roboto Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.72;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  section{padding:52px 0}
+  .eyebrow{font:700 12px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--phi)}
+  h2{font-weight:900;font-size:clamp(22px,3.4vw,30px);letter-spacing:.01em;margin:10px 0 6px}
+  .lead{color:var(--mut);max-width:64ch;font-size:15px}
+  .divider{height:1px;background:var(--line)}
+
+  /* HERO */
+  .hero{background:radial-gradient(1200px 520px at 80% -10%,#1d3a6b 0%,var(--navy) 55%);color:#fff;padding:70px 0 60px;overflow:hidden}
+  .hero .eyebrow{color:#7FB0E8}
+  .hero h1{font-size:clamp(30px,6vw,50px);font-weight:900;line-height:1.13;margin:16px 0 16px}
+  .hero h1 b{color:#E8743B}
+  .hero p{color:#C3D0E2;max-width:62ch;font-size:16px}
+  .supercycle{margin-top:22px;display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);padding:11px 16px;border-radius:12px;font-size:13px;color:#dbe6f3}
+  .supercycle b{color:#fff} .supercycle .pp{color:#f0925f;font-weight:700} .supercycle .uu{color:#7FB0E8;font-weight:700}
+  .forks{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .fork{flex:1 1 270px;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.04)}
+  .fork .tag{font:700 11px/1 var(--mono);letter-spacing:.16em;padding:4px 9px;border-radius:30px;display:inline-block}
+  .fork.p .tag{background:var(--phi);color:#fff} .fork.u .tag{background:var(--usa);color:#fff}
+  .fork h3{font-size:19px;font-weight:800;margin:11px 0 3px}
+  .fork .role{color:#9FB2CC;font-size:13px}
+  .fork .track{margin-top:11px;font-size:13px;color:#cdd8e8} .fork .track b{color:#fff}
+
+  /* COMPANY CARDS */
+  .cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;column-gap:20px;margin-top:26px}
+  .card{display:grid;grid-template-rows:subgrid;grid-row:span 3;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(16,30,60,.05)}
+  .card .top{padding:18px 22px;color:#fff}
+  .card.p .top{background:linear-gradient(120deg,#E8743B,#cf5d27)}
+  .card.u .top{background:linear-gradient(120deg,#2E6BB0,#22568f)}
+  .card .top .k{font:700 11px/1 var(--mono);letter-spacing:.18em;opacity:.85}
+  .card .top h3{font-size:21px;font-weight:900;margin-top:7px}
+  .card .top .sub{font-size:12.5px;opacity:.92;margin-top:3px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+  .stat{padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat b{font:700 17px/1 var(--mono);display:block} .card.p .stat b{color:var(--phi-dk)} .card.u .stat b{color:var(--usa-dk)}
+  .stat span{font-size:11px;color:var(--mut);display:block;margin-top:5px;line-height:1.35}
+  .card .body{display:flex;flex-direction:column;padding:16px 22px 20px}
+  .card .body p{font-size:13.5px;color:#3a4654;margin-bottom:11px}
+  .youline{font-size:13px;border-radius:10px;padding:11px 13px;margin-top:auto}
+  .card.p .youline{background:var(--phi-bg);border:1px solid var(--phi-line)}
+  .card.u .youline{background:var(--usa-bg);border:1px solid var(--usa-line)}
+  .youline b{color:var(--ink)}
+
+  /* JOB CONTENT DEEP DIVE */
+  .jobs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto;column-gap:20px;margin-top:24px}
+  .job{display:grid;grid-template-rows:subgrid;grid-row:span 5;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+  .job .jh{padding:16px 22px;color:#fff;display:flex;align-items:center;gap:12px}
+  .job.p .jh{background:var(--phi)} .job.u .jh{background:var(--usa)}
+  .job .jh .ic{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:17px;flex:none}
+  .job .jh h3{font-size:16px;font-weight:800;line-height:1.3}
+  .job .jh span{font-size:11.5px;opacity:.9}
+  .job .seg{padding:14px 22px;border-top:1px solid var(--line)}
+  .job .seg:first-of-type{border-top:none}
+  .job .seg .t{font:700 11px/1 var(--mono);letter-spacing:.13em;color:var(--mut);text-transform:uppercase;margin-bottom:9px}
+  .job .seg ul{list-style:none} .job .seg li{font-size:13px;padding:4px 0 4px 18px;position:relative;color:#37424f}
+  .job .seg li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%}
+  .job.p li::before{background:var(--phi)} .job.u li::before{background:var(--usa)}
+  .week{display:flex;gap:6px;flex-wrap:wrap}
+  .week span{font-size:11.5px;padding:5px 10px;border-radius:7px;background:var(--paper);border:1px solid var(--line);color:#46535f}
+  .hard{font-size:13px;color:#7a4a2a;background:var(--phi-bg);border-radius:9px;padding:10px 12px}
+  .job.u .hard{color:#274a73;background:var(--usa-bg)}
+
+  /* MATRIX */
+  .matrix{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .mrow{display:grid;grid-template-columns:160px 1fr 1fr;border-top:1px solid var(--line)}
+  .mrow:first-child{border-top:none}
+  .mrow>div{padding:13px 18px;font-size:13px}
+  .mhead{background:var(--navy);color:#fff}
+  .mhead>div{font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px}
+  .mhead .dot{width:9px;height:9px;border-radius:50%}
+  .mhead .p .dot{background:var(--phi)} .mhead .u .dot{background:var(--usa)}
+  .mrow .lbl{font-weight:700;color:var(--mut);background:#FBFCFD;font-size:12px}
+  .mrow:nth-child(even) .colp,.mrow:nth-child(even) .colu{background:#FCFDFE}
+  .strong{color:var(--phi-dk);font-weight:700} .strongu{color:var(--usa-dk);font-weight:700}
+
+  /* FIT + SALARY */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+  .panel{border:1px solid var(--line);border-radius:16px;background:#fff;padding:22px 24px}
+  .panel h4{font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .panel h4 .badge{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;color:#fff;font:700 11px/1 var(--mono)}
+  .badge.p{background:var(--phi)} .badge.u{background:var(--usa)}
+  .gauge{display:flex;align-items:center;gap:16px;margin:6px 0 12px}
+  .ring{--v:0;--c:var(--phi);width:90px;height:90px;border-radius:50%;flex:none;position:relative;
+    background:conic-gradient(var(--c) calc(var(--v)*1%), #EAEEF3 0);display:grid;place-items:center;animation:fill 1.1s ease-out both}
+  .ring .inner{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+  .ring .inner b{font:700 21px/1 var(--mono)} .ring .inner span{font-size:10px;color:var(--mut)}
+  @keyframes fill{from{background:conic-gradient(var(--c) 0%, #EAEEF3 0)}}
+  .gtxt b{font-size:14.5px} .gtxt p{font-size:12.5px;color:var(--mut);margin-top:3px}
+  .note{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.6}
+
+  .sal{margin-top:18px}
+  .axis{position:relative;height:18px;margin:4px 0 2px;border-bottom:1px dashed var(--line)}
+  .axis span{position:absolute;transform:translateX(-50%);font:500 10px/1 var(--mono);color:var(--mut);top:5px}
+  .barrow{margin:15px 0}
+  .barrow .h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;flex-wrap:wrap;gap:4px}
+  .barrow .h b{font-weight:800}
+  .mkt-axis{position:relative;height:13px;margin-bottom:2px}
+  .mkt-axis span{position:absolute;transform:translateX(-50%);font:500 10px/1 var(--mono);color:#9aa6b3;white-space:nowrap}
+  .track2{position:relative;height:30px;background:#F0F3F7;border-radius:8px;overflow:hidden}
+  .mkt{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#dbe2ec,#dbe2ec 5px,#eaeef4 5px,#eaeef4 10px)}
+  .fill2{position:absolute;top:0;bottom:0;border-radius:8px;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+    color:#fff;font:700 12px/1 var(--mono);animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+  .fill2.p{background:linear-gradient(90deg,#f0925f,#E8743B)} .fill2.u{background:linear-gradient(90deg,#5a91cb,#2E6BB0)}
+  @keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .legend{display:flex;gap:16px;font-size:11.5px;color:var(--mut);margin-top:14px;flex-wrap:wrap}
+  .legend i{width:20px;height:11px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:6px}
+
+  /* CAREER TRAJECTORY */
+  .traj{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto;column-gap:20px;margin-top:24px}
+  .tcard{display:grid;grid-template-rows:subgrid;grid-row:span 5;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+  .tcard .th{padding:15px 22px;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px}
+  .tcard.p .th{background:var(--phi)} .tcard.u .th{background:var(--usa)}
+  .tcard .essence{padding:13px 22px;font-size:12.5px;font-style:italic;border-bottom:1px solid var(--line)}
+  .tcard.p .essence{background:var(--phi-bg);color:#7a4a2a} .tcard.u .essence{background:var(--usa-bg);color:#274a73}
+  .tsec{padding:16px 22px;border-top:1px solid var(--line)}
+  .tcard .tsec:first-of-type{border-top:none}
+  .tsec .lab{font:700 11px/1 var(--mono);letter-spacing:.13em;color:var(--mut);text-transform:uppercase;margin-bottom:12px}
+  .ladder{display:flex;flex-direction:column-reverse;gap:0}
+  .rung{position:relative;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;margin:4px 0}
+  .tcard.p .rung{background:#FBEEE5} .tcard.u .rung{background:#E8F0F8}
+  .rung small{font-weight:400;color:var(--mut);font-size:11px}
+  .arrowup{text-align:center;color:var(--mut);font-size:13px;line-height:.5}
+  .exitchips{display:flex;gap:7px;flex-wrap:wrap}
+  .exitchips span{font-size:12px;padding:6px 11px;border-radius:30px;border:1px solid var(--line);background:var(--paper);color:#46535f}
+
+  /* PROS CONS */
+  .pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .pcbox{border-radius:10px;padding:14px 16px}
+  .pcbox.pro{background:#EAF6F0;border:1px solid #BfE3D0} .pcbox.con{background:#FBECEC;border:1px solid #ECC9C9}
+  .pcbox h5{font-size:12.5px;font-weight:800;margin-bottom:8px} .pcbox.pro h5{color:#1c7a4e} .pcbox.con h5{color:#a83f3f}
+  .pcbox ul{list-style:none} .pcbox li{font-size:12.5px;padding:4px 0 4px 16px;position:relative;color:#3a4654;line-height:1.55}
+  .pcbox li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:2px}
+  .pcbox.pro li::before{background:var(--pos)} .pcbox.con li::before{background:var(--neg)}
+
+  /* CALLOUTS */
+  .calls{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  .call{border-radius:14px;padding:20px 22px;border:1px solid}
+  .call.warn{background:var(--warn-bg);border-color:#EAD8A0}
+  .call.asset{background:#E8F5EE;border-color:#B6E0C8}
+  .call h4{font-size:15px;font-weight:800;margin-bottom:10px}
+  .call.warn h4{color:#8a6300} .call.asset h4{color:#1c7a4e}
+  .call ul{list-style:none} .call li{font-size:13px;padding:5px 0 5px 20px;position:relative;color:#3a4654}
+  .call li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px}
+  .call.warn li::before{background:var(--warn)} .call.asset li::before{background:var(--pos)}
+
+  /* DECISION */
+  .decide{background:var(--navy);color:#fff;border-radius:20px;padding:30px;margin-top:26px}
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 24px}
+  .path{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px;background:rgba(255,255,255,.04)}
+  .path .q{font-size:13.5px;color:#9FB2CC;margin-bottom:8px}
+  .path .a{font-size:18px;font-weight:800;margin-bottom:6px}
+  .path.p .a{color:#f0925f} .path.u .a{color:#7FB0E8}
+  .path p{font-size:12.5px;color:#c3d0e2}
+  .reco{border-radius:14px;padding:22px 24px;background:linear-gradient(120deg,rgba(232,116,59,.16),rgba(46,107,176,.16));border:1px solid rgba(255,255,255,.16)}
+  .reco .k{font:700 11px/1 var(--mono);letter-spacing:.18em;color:#7FB0E8}
+  .reco h3{font-size:20px;font-weight:900;margin:9px 0 8px}
+  .reco p{font-size:13.5px;color:#dbe4f0}
+  .reco .play{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}
+  .reco .play span{font-size:12px;padding:7px 12px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+
+  footer{padding:28px 0 50px;color:var(--mut);font-size:11.5px;text-align:center;line-height:1.7}
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+  @media (max-width:780px){
+    .grid2,.paths,.calls,.pc{grid-template-columns:1fr}
+    .cards,.jobs,.traj{display:flex;flex-direction:column;gap:16px}
+    .card,.job,.tcard{display:block;grid-row:auto}
+    .mrow{grid-template-columns:96px 1fr 1fr} .mrow>div{padding:11px 11px;font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">職涯決策深度分析 · CAREER FORK</div>
+    <h1>兩個 offer，其實是<br>兩條<b>不同的職涯路線</b></h1>
+    <p>這不是「A vs B」的同質比較，而是分岔：回到 IC 原廠的技術應用線（群聯 FAE），或往外商的產品／業務管理線跳（美商 PM）。下面把公司、崗位、薪酬、未來發展與跳槽路徑一次講深。</p>
+    <div class="supercycle">⚡ <span>巧的是——<b>兩邊現在都在吃同一波 DRAM／NAND 超級循環</b>：群聯 FY26Q1 毛利率 <span class="pp">61%</span>、單季 EPS 68.8 元；Penguin 記憶體部門營收 <span class="uu">年增 63%</span>。</span></div>
+    <div class="forks">
+      <div class="fork p"><span class="tag">技術線</span><h3>群聯電子 Phison</h3><div class="role">FAE 工程師（0502）</div><div class="track">性質：<b>技術深耕・橫移</b>　命中率高，主管已表態認可</div></div>
+      <div class="fork u"><span class="tag">管理／產品線</span><h3>美商 SMART Modular</h3><div class="role">Memory Product Management（職等掛 Section Manager）</div><div class="track">性質：<b>職涯轉軌・向上搆一階</b>　天花板高，但需補資格缺口</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 01 COMPANY -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">01 ／ 公司背景（深掘）</div>
+    <h2>兩家是誰、現在賺什麼錢、往哪走</h2>
+    <p class="lead">一家是台灣 NAND 控制晶片龍頭、正轉型成「AI 生態系」供應商；一家是那斯達克上市、把敘事重心壓在 AI 基建、但記憶體腿正吃漲價紅利的美系老牌廠。</p>
+    <div class="cards">
+      <div class="card p">
+        <div class="top"><div class="k">PHISON · 8299.TWO · 台灣 IC 設計</div><h3>群聯電子</h3><div class="sub">NAND 控制晶片全球龍頭 · 苗栗竹南 · 約 3,700 人</div></div>
+        <div class="stats">
+          <div class="stat"><b>61%</b><span>FY26Q1 毛利率<br>(歷史新高)</span></div>
+          <div class="stat"><b>68.8</b><span>FY26Q1 單季 EPS<br>(元)</span></div>
+          <div class="stat"><b>38%</b><span>AI 生態系模組<br>營收占比</span></div>
+        </div>
+        <div class="body">
+          <p>2000 年成立，靠全球首顆單晶片 USB 隨身碟控制晶片起家，主力是 SSD／記憶卡的 NAND 控制晶片。Fabless 模式（台積電／聯電代工，NAND 向 Micron、Kioxia、SK hynix、三星採購），主要對手是慧榮。</p>
+          <p>正推「Phison 3.0」轉型：把低毛利消費型模組砍到剩個位數，主攻企業級 SSD（Pascari 品牌）與自研 AI 技術 aiDAPTIV+（用便宜 NAND 輔助昂貴 DRAM 跑大模型推論）。執行長潘健成喊出「NAND 告別景氣循環」，並大舉建倉備料因應下半年缺貨。Gen6 控制晶片已 silicon-ready，業界最早。</p>
+          <div class="youline">🎯 <b>對你的意義：</b>現在進去等於搭上獲利爆發年，分紅想像空間大；且公司在擴張企業級 SSD／AI 線，內部職缺與輪調機會多。產業循環風險仍在（雖然公司主張結構轉變）。</div>
+        </div>
+      </div>
+      <div class="card u">
+        <div class="top"><div class="k">SMART MODULAR · NASDAQ: PENG · 美商</div><h3>Penguin Solutions 集團</h3><div class="sub">前身 SGH，2024 更名 · 板橋遠東園區 · 製造在檳城</div></div>
+        <div class="stats">
+          <div class="stat"><b>$13.5億</b><span>集團近 12 月<br>營收 (美元)</span></div>
+          <div class="stat"><b>+63%</b><span>記憶體部門<br>營收年增</span></div>
+          <div class="stat"><b>~30%</b><span>記憶體佔集團<br>營收比重</span></div>
+        </div>
+        <div class="body">
+          <p>1988 年成立的特殊記憶體模組老牌廠，2024 年集團更名 Penguin Solutions，三大事業：Advanced Computing（AI／HPC 平台 OriginAI）、Integrated Memory（即 SMART Modular，這個職缺所在）、Optimized LED。集團市值約 30 億美元。</p>
+          <p>策略主敘事是「AI 工廠基礎設施」，2026 年獲 Dell AI 年度夥伴獎。但要注意：記憶體腿目前的高成長<b>主要來自 DRAM／NAND 漲價</b>而非結構轉型；且集團 2025–26 年已<b>處分巴西記憶體模組業務</b>給 Longsys／Lexar，顯示在精簡部分傳統模組版圖。</p>
+          <div class="youline">🎯 <b>對你的意義：</b>外商品牌、英文工作、產品／P&amp;L 視野是履歷硬通貨；記憶體腿正吃漲價紅利。但它是集團「成熟腿」而非 AI 成長主軸（那塊在美國端），長期在公司內想往 AI 端爬，從台灣 memory 座位機會有限。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 JOB CONTENT -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">02 ／ 崗位內容（你實際每天在做什麼）</div>
+    <h2>同樣是「記憶體」，工作天差地遠</h2>
+    <p class="lead">這兩個職位的日常幾乎沒有重疊：一個是把手弄髒的技術除錯，一個是開會、算帳、寫策略的產品經營。先看清楚再決定。</p>
+    <div class="jobs">
+      <div class="job p">
+        <div class="jh"><div class="ic">🔧</div><div><h3>群聯 FAE 工程師</h3><span>技術應用 · 個人貢獻者</span></div></div>
+        <div class="seg"><div class="t">核心任務</div><ul>
+          <li>量產 SSD 出問題時做問題分析——不論是產線端還是客戶端</li>
+          <li>實際動手：操作示波器／電表量測、修硬體、讀電路圖</li>
+          <li>與 FW（韌體）／HW（硬體）部門協作釐清根因並推改善</li>
+          <li>沒有固定客戶，公司所有 IC 產品都要看（不分 F/F）</li>
+        </ul></div>
+        <div class="seg"><div class="t">用到的工具／能力</div><div class="week">
+          <span>示波器・電表</span><span>讀電路圖</span><span>SSD 韌體概念</span><span>NAND 特性</span><span>除錯邏輯</span><span>跨 FW/HW 溝通</span>
+        </div></div>
+        <div class="seg"><div class="t">一週大概長這樣</div><ul>
+          <li>收到客訴／產線異常 → 重現問題 → 量測訊號／抓 log → 定位是硬體、韌體還是 NAND 問題</li>
+          <li>跟 FW/HW 工程師開會對焦、回報客戶、追蹤改善版本驗證</li>
+        </ul></div>
+        <div class="seg"><div class="t">最難／最累的地方</div>
+          <p class="hard">問題常常很「髒」、很即時，要在壓力下快速定位；範圍廣（所有 IC 都看）代表學習量大但也雜。價值在「解決得了別人解不了的問題」。</p>
+        </div>
+      </div>
+      <div class="job u">
+        <div class="jh"><div class="ic">📊</div><div><h3>美商 Memory Product Management</h3><span>產品／業務管理 · 對接 HQ</span></div></div>
+        <div class="seg"><div class="t">核心任務</div><ul>
+          <li>市場趨勢與競品分析，定義 DRAM／Flash 產品策略與 roadmap</li>
+          <li>扛產品線損益（P&amp;L）：定價、產品組合、毛利</li>
+          <li>維護 roadmap／sales kit／price list，管 NPI 與 PCN 流程</li>
+          <li>協調美國總部、檳城製造、台北 RD，串起 RTM／GTM 流程</li>
+          <li>支援業務：售前簡報、技術問題後援、行銷素材產出</li>
+        </ul></div>
+        <div class="seg"><div class="t">用到的工具／能力</div><div class="week">
+          <span>市場/競品分析</span><span>P&amp;L 試算</span><span>roadmap 規劃</span><span>英文簡報</span><span>跨部門協調</span><span>生成式 AI 工具</span>
+        </div></div>
+        <div class="seg"><div class="t">一週大概長這樣</div><ul>
+          <li>看市場數據與競品動態 → 跟 RD／採購討論 SKU 規格與成本 → 更新 roadmap 與報價</li>
+          <li>跟業務／客戶開會做產品簡報、跟總部對齊策略、追訂單履約與庫存</li>
+        </ul></div>
+        <div class="seg"><div class="t">最難／最累的地方</div>
+          <p class="hard">不是技術深度，而是「在資源有限下同時推多條線、對內說服各方、對外扛數字」。要英文流利、要會講商業語言、要能從零把產品帶到市場。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 MATRIX + FIT -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">03 ／ 適配度</div>
+    <h2>子譯對得上嗎</h2>
+    <div class="matrix">
+      <div class="mrow mhead"><div class="lbl" style="background:var(--navy);color:#fff">面向</div><div class="p"><span class="dot"></span>群聯 FAE</div><div class="u"><span class="dot"></span>美商 Memory PM</div></div>
+      <div class="mrow"><div class="lbl">職務性質</div><div class="colp">技術應用（個人貢獻者）</div><div class="colu">產品／業務管理（職等掛主管，但<span class="strongu">不一定帶人</span>）</div></div>
+      <div class="mrow"><div class="lbl">資歷門檻</div><div class="colp">學士可，重技術實作</div><div class="colu"><span class="strongu">5–10 年</span> Sales/PM 經驗，MBA 佳</div></div>
+      <div class="mrow"><div class="lbl">硬指標</div><div class="colp">—</div><div class="colu">TOEIC <span class="strongu">785+</span> ・ 生成式 AI／Agentic 工具能力</div></div>
+      <div class="mrow"><div class="lbl">子譯對得上</div><div class="colp">金士頓 FAE 經歷幾乎逐條對應；機械背景對硬體不陌生</div><div class="colu">建興 SPM 的客戶窗口／跨案統籌對得上；但年資與門檻有落差</div></div>
+      <div class="mrow"><div class="lbl">關鍵訊號</div><div class="colp"><span class="strong">主管已表態符合範圍</span>（命中率高）</div><div class="colu">向上搆一階；面上機率較低</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h4><span class="badge p">FAE</span>群聯 · 適配度高（接近直球）</h4>
+        <div class="gauge"><div class="ring" style="--v:85;--c:var(--phi)"><div class="inner"><div><b>85</b><br><span>適配</span></div></div></div>
+          <div class="gtxt"><b>OEM 技術支援、量產問題發掘、Intel/AMD 驗證、管 5+ 測試設備、不良品分析</b><p>幾乎對上「量產 SSD 問題分析 + FW/HW 協作」。</p></div></div>
+        <p class="note"><b>唯一要補：</b>JD 那串「示波器／電表／修硬體／讀電路圖」的硬體 debug 強度——若金士頓時有碰，履歷務必補上。</p>
+      </div>
+      <div class="panel">
+        <h4><span class="badge u">PM</span>美商 · 適配度中（向上 stretch）</h4>
+        <div class="gauge"><div class="ring" style="--v:55;--c:var(--usa)"><div class="inner"><div><b>55</b><br><span>適配</span></div></div></div>
+          <div class="gtxt"><b>SPM 經歷對得上方向，但資歷與門檻有落差</b><p>主管職、要 5–10 年、要扛 P&amp;L，他實際 PM 約 10 個月、總年資 3.5 年。</p></div></div>
+        <p class="note"><b>兩個硬缺口：</b>TOEIC 735 &lt; 785；生成式 AI 工具需講出具體應用實例。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 SALARY (corrected) -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">04 ／ 薪酬範圍（已修正）</div>
+    <h2>錢差多少 —— 但「職等掛主管」≠ 拿主管的錢</h2>
+    <p class="lead">你提的對：那是 Section Manager 的<b>職等名稱</b>，不代表他以 3.5 年資歷進去就能拿足額主管薪。下方把「此職等資深行情」與「他較可能的實際進入點」分開畫，後者明顯偏低。年總包・稅前・公開行情推估。</p>
+    <div class="panel sal">
+      <div class="axis"><span style="left:0%">0</span><span style="left:25%">65</span><span style="left:50%">130</span><span style="left:75%">195</span><span style="left:100%">260 萬</span></div>
+      <div class="barrow">
+        <div class="h"><b style="color:var(--phi-dk)">群聯 FAE</b><span>他較可能 80–115 萬　·　市場 FAE 60–120 萬</span></div>
+        <div class="mkt-axis"><span style="left:23.1%">60</span><span style="left:46.2%">120</span></div>
+        <div class="track2"><div class="mkt" style="left:23.1%;width:23.1%"></div><div class="fill2 p" style="left:30.8%;width:13.5%">80–115 萬</div></div>
+      </div>
+      <div class="barrow">
+        <div class="h"><b style="color:var(--usa-dk)">美商 Memory PM</b><span>他較可能 100–150 萬　·　此職等資深主管行情 150–250 萬</span></div>
+        <div class="mkt-axis"><span style="left:57.7%">150</span><span style="left:96.2%">250</span></div>
+        <div class="track2"><div class="mkt" style="left:57.7%;width:38.5%"></div><div class="fill2 u" style="left:38.5%;width:19.2%">100–150 萬</div></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:linear-gradient(90deg,#f0925f,#E8743B)"></i>群聯・他較可能落點</span>
+        <span><i style="background:linear-gradient(90deg,#5a91cb,#2E6BB0)"></i>美商・他較可能落點</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#dbe2ec,#dbe2ec 4px,#eaeef4 4px,#eaeef4 8px)"></i>市場／此職等行情</span>
+      </div>
+      <p class="note"><b>群聯：</b>主管已預告「因學士關係薪資可能不會太理想」，底薪或許不突出——但 2026 是群聯獲利爆發年，<b>分紅上看可觀</b>（惟新人通常需任職滿一定期間、且分紅課稅、年度波動大）。<br><b>美商：</b>他資歷低於 5–10 年門檻、也不是真的帶人主管，實際 offer 多會落在「資深 PM／個人貢獻者」grade，估約 100–150 萬；外商有機會另配 USD 計薪 RSU，但以他的進入點不宜預期太高。<b>兩邊第一關都沒給範圍，務必在二面主動問薪資結構與職等。</b></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 CAREER TRAJECTORY -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">05 ／ 未來職涯發展</div>
+    <h2>進去之後，往上爬還是往外跳？</h2>
+    <p class="lead">這是最該想清楚的一層。下面拆成「公司內垂直發展」與「可往哪跳槽」，再附各自的優劣勢。</p>
+    <div class="traj">
+      <!-- Phison -->
+      <div class="tcard p">
+        <div class="th">🔧 群聯 FAE｜技術線</div>
+        <div class="essence">本質：深而專。技術扎得很實，但要爬上管理／高薪，多半得「中途轉軌」到 PM 或主管職——不會自動發生。</div>
+        <div class="tsec">
+          <div class="lab">公司內垂直發展</div>
+          <div class="ladder">
+            <div class="rung">FAE 工程師 <small>起點</small></div>
+            <div class="arrowup">▲</div>
+            <div class="rung">資深 FAE <small>技術深化</small></div>
+            <div class="arrowup">▲</div>
+            <div class="rung">FAE 課級主管／技術經理 <small>需主動爭取帶人</small></div>
+            <div class="arrowup">▲</div>
+            <div class="rung">轉軌：系統應用／PM／產品企劃 <small>跳出純 FAE 才有更高天花板</small></div>
+          </div>
+        </div>
+        <div class="tsec">
+          <div class="lab">可往外跳槽的方向</div>
+          <div class="exitchips">
+            <span>NAND 原廠 FAE（Micron／Kioxia／SK hynix／三星）</span><span>模組廠（威剛／創見）</span><span>控制器對手 慧榮</span><span>伺服器 ODM 客戶端（緯穎／廣達）</span><span>PCIe Gen5/6 訊號鏈（Retimer/Redriver）</span>
+          </div>
+        </div>
+        <div class="tsec">
+          <div class="lab">優勢 vs. 劣勢</div>
+          <div class="pc">
+            <div class="pcbox pro"><h5>優勢</h5><ul><li>命中率高，主管已認可</li><li>群聯品牌＋龍頭技術，履歷加分</li><li>2026 獲利爆發、分紅想像空間大</li><li>技術護城河深，越老越值錢</li></ul></div>
+            <div class="pcbox con"><h5>劣勢</h5><ul><li>FAE 個人貢獻者天花板，需自行轉軌才升得高</li><li>對他是「橫移甚至略回技術線」</li><li>NAND 循環性風險仍在</li><li>學歷被當壓低薪資的理由</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <!-- USA -->
+      <div class="tcard u">
+        <div class="th">📊 美商 Memory PM｜管理／產品線</div>
+        <div class="essence">本質：廣而可攜。早早碰 P&amp;L 與策略，天然往「產品／事業主管」走；履歷（外商＋PM＋英文）走到哪都通用。</div>
+        <div class="tsec">
+          <div class="lab">公司內垂直發展</div>
+          <div class="ladder">
+            <div class="rung">Product Manager <small>起點（資深 PM grade）</small></div>
+            <div class="arrowup">▲</div>
+            <div class="rung">Senior PM <small>獨當一條產品線</small></div>
+            <div class="arrowup">▲</div>
+            <div class="rung">Product Line Manager <small>真正扛 P&amp;L 與帶人</small></div>
+            <div class="arrowup">▲</div>
+            <div class="rung">PM 主管／Director → 事業／GM track <small>管理職正軌</small></div>
+          </div>
+        </div>
+        <div class="tsec">
+          <div class="lab">可往外跳槽的方向</div>
+          <div class="exitchips">
+            <span>其他外商記憶體/半導體 PM（Micron／Kingston／慧榮）</span><span>模組廠產品企劃</span><span>策略／BD</span><span>產品行銷</span><span>MBA 後轉廣義科技 PM</span>
+          </div>
+        </div>
+        <div class="tsec">
+          <div class="lab">優勢 vs. 劣勢</div>
+          <div class="pc">
+            <div class="pcbox pro"><h5>優勢</h5><ul><li>直接踏上管理／產品正軌，比技術線早 3–5 年</li><li>延續他 FAE→SPM 已選的方向</li><li>外商＋英文＋P&amp;L＝高可攜履歷</li><li>韓文對接 SK hynix／三星供應商是稀缺加分</li></ul></div>
+            <div class="pcbox con"><h5>劣勢</h5><ul><li>面上機率較低（資歷／TOEIC 未達門檻）</li><li>上手壓力大，stretch 失敗有停滯風險</li><li>所在是集團「成熟腿」非 AI 主軸，內部往 AI 端爬受限</li><li>記憶體高成長靠漲價，價格回檔有壓力</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px">📌 一個關鍵觀察：他的軌跡已經是 <b>FAE（金士頓）→ SPM（建興）</b>，本來就在往管理／產品線走。<b>美商 PM 是延續這個方向</b>；<b>群聯 FAE 則是回到技術線</b>（去的是頂級品牌、且有分紅紅利，但在「管理職進程」上算往回站一步）。</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 06 GAPS -->
+<section class="reveal">
+  <div class="wrap">
+    <div class="eyebrow">06 ／ 缺口與籌碼</div>
+    <h2>面試前該處理的事</h2>
+    <div class="calls">
+      <div class="call warn"><h4>⚠ 要補的缺口（主要針對美商）</h4><ul>
+        <li>TOEIC 735 &lt; 門檻 785 —— 盡快重考衝過，否則易在第一關被刷</li>
+        <li>生成式 AI／Agentic 工具 —— 備好具體案例（用 AI 做競品分析、產出行銷草稿、自動化追蹤）</li>
+        <li>2024.10–2025.05 履歷空窗 —— 先想好說法</li>
+        <li>硬體 debug 工具（針對群聯）—— 若有經驗，補進金士頓那段</li>
+      </ul></div>
+      <div class="call asset"><h4>✦ 被低估的隱藏籌碼</h4><ul>
+        <li><b>韓文 TOPIK 5 級</b>：美商 NAND 供應商有 SK hynix、Samsung（在韓國），PM 要做 supplier engagement，面試務必主動講</li>
+        <li><b>FAE→SPM 完整鏈路視角</b>：同時懂技術驗證與產品窗口，純技術或純商務都少見</li>
+        <li><b>儲存產業 native</b>：兩個職缺都不用從零學產業</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="decide reveal">
+      <div class="eyebrow" style="color:#7FB0E8">07 ／ 決策框架</div>
+      <h2 style="color:#fff">先回答一個問題：你要的是深度，還是轉軌？</h2>
+      <div class="paths">
+        <div class="path p"><div class="q">想穩紮技術、短期薪資／分紅落袋、確定性高？</div><div class="a">→ 群聯 FAE</div><p>主管已認可、命中率高，技術深度紮實、平台是龍頭、2026 分紅可期。代價：FAE 天花板需自行轉軌才往上，NAND 循環性高，對他算技術線橫移。</p></div>
+        <div class="path u"><div class="q">想趁年輕踏上產品／管理正軌、賭更高天花板？</div><div class="a">→ 美商 PM</div><p>延續他已選的 FAE→SPM 方向，外商＋英文＋P&amp;L 是可攜履歷。代價：面上機率較低、上手壓力大，所在板塊非集團 AI 主軸。</p></div>
+      </div>
+      <div class="reco">
+        <div class="k">建議打法</div>
+        <h3>美商當主攻、群聯當保底</h3>
+        <p>若兩邊都在進行：以美商為主攻（先補 TOEIC 785＋AI 工具話術，並接受面上機率較低），群聯為保底（命中率高、分紅誘人）。用群聯的進度甚至 offer，當作跟美商談薪／加速的籌碼。但若他內心其實更愛動手解技術問題、或更看重短期收入確定性，群聯本身就是個好結果，不必硬轉管理線。</p>
+        <div class="play"><span>① 立刻重考 TOEIC 衝 785</span><span>② 備好 AI 工具應用實例</span><span>③ 履歷主動凸顯韓文</span><span>④ 二面主動問薪資結構與職等</span><span>⑤ 群聯 offer 當談判籌碼</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">薪酬、適配度與職涯路徑為依公開行情、職缺內容與產業常態之推估，非保證值；最終以各公司面議與實際職等為準。本頁為個人職涯參考分析。</div>
+</footer>
+
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  } else { document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')); }
+</script>
+</body>
+</html>
